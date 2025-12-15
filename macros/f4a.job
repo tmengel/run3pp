@@ -1,0 +1,15 @@
+initialDir          = /sphenix/user/tmengel/run3pp/macros
+Universe            = vanilla
+Executable          = $(initialDir)/fun4all-driver.sh
+PeriodicHold        = (NumJobStarts>=1 && JobStatus == 1)
+request_memory      = 4GB
+Priority            = 20
+runNum              = 79318
+batch_name          = $(runNum)
+argFile             = /sphenix/user/tmengel/run3pp/lists/$(runNum).list
+condorDir           = $(initialDir)/logs/$(runNum)
+Output              = $(condorDir)/run3pp-$(runNum)-$(PROCESS).out
+Error               = $(condorDir)/run3pp-$(runNum)-$(PROCESS).err
+Log                 = /tmp/job-run3pp-tmengel.log
+Arguments           = "$(FILE) $(runNum)"
+Queue FILE from $(argFile)
